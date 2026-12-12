@@ -82,12 +82,20 @@ export const Sidebar = ({ dbConnected = true, systemProvider = 'Live' }) => {
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-900')}
               `}
             >
-              <Icon className={`w-4 h-4 flex-shrink-0 ${item.highlight ? 'text-indigo-600 dark:text-indigo-400' : ''}`} />
-              <span className="flex-1 truncate">{item.name}</span>
-              {item.highlight && (
-                <span className="flex items-center gap-1 text-[10px] bg-indigo-500/10 dark:bg-indigo-400/20 text-indigo-600 dark:text-indigo-300 px-1.5 py-0.5 rounded-full font-semibold">
-                  <Sparkles className="w-2.5 h-2.5" /> AI
-                </span>
+              {({ isActive }) => (
+                <>
+                  <Icon className={`w-4 h-4 flex-shrink-0 ${item.highlight ? (isActive ? 'text-white' : 'text-indigo-600 dark:text-indigo-400') : ''}`} />
+                  <span className="flex-1 truncate">{item.name}</span>
+                  {item.highlight && (
+                    <span className={`flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
+                      isActive
+                        ? 'bg-white/20 text-white'
+                        : 'bg-indigo-500/10 dark:bg-indigo-400/20 text-indigo-600 dark:text-indigo-300'
+                    }`}>
+                      <Sparkles className="w-2.5 h-2.5" /> AI
+                    </span>
+                  )}
+                </>
               )}
             </NavLink>
           );

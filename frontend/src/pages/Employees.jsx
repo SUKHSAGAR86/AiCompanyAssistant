@@ -70,8 +70,8 @@ export const Employees = () => {
             onClick={() => setSelectedDept('')}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               selectedDept === '' 
-                ? 'bg-indigo-600 text-white' 
-                : 'bg-slate-800/80 text-slate-400 hover:text-white'
+                ? 'bg-indigo-600 text-white shadow-sm' 
+                : 'bg-slate-100 text-slate-600 hover:text-slate-900 dark:bg-slate-800/80 dark:text-slate-400 dark:hover:text-white'
             }`}
           >
             All Departments
@@ -82,8 +82,8 @@ export const Employees = () => {
               onClick={() => setSelectedDept(d.DepartmentID)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                 selectedDept === d.DepartmentID 
-                  ? 'bg-indigo-600 text-white' 
-                  : 'bg-slate-800/80 text-slate-400 hover:text-white'
+                  ? 'bg-indigo-600 text-white shadow-sm' 
+                  : 'bg-slate-100 text-slate-600 hover:text-slate-900 dark:bg-slate-800/80 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
               {d.DepartmentName}
