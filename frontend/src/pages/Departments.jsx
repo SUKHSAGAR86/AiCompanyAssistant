@@ -72,7 +72,7 @@ export const Departments = () => {
 
             <button
               onClick={() => navigate(`/employees?departmentId=${dept.DepartmentID}`)}
-              className="mt-5 w-full py-2 px-3 rounded-xl bg-slate-800/70 hover:bg-indigo-950/50 border border-slate-700/60 hover:border-indigo-600/40 text-xs font-medium text-slate-300 hover:text-indigo-200 flex items-center justify-center gap-1.5 transition-all"
+              className="mt-5 w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800/70 dark:hover:bg-indigo-950/50 border border-slate-200 hover:border-indigo-300 dark:border-slate-700/60 dark:hover:border-indigo-600/40 text-xs font-medium text-slate-700 hover:text-indigo-700 dark:text-slate-300 dark:hover:text-indigo-200 flex items-center justify-center gap-1.5 transition-all"
             >
               <span>View Department Staff</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -1,5 +1,7 @@
 import { executeQuery } from '../config/db.js';
 
+const isAdminRole = (role) => ['super admin', 'admin'].includes(String(role || '').toLowerCase().trim());
+
 export const operationsController = {
   // GET /api/operations/tasks
   getTasks: async (req, res, next) => {
@@ -57,8 +59,27 @@ export const operationsController = {
   createTask: async (req, res, next) => {
     try {
       const { title, description, departmentId, assignedToEmployeeId, dueDate, priority } = req.body;
+      const user = req.user || {};
+      const isAdmin = isAdminRole(user.role);
 
-      if (!title || !departmentId || !dueDate) {
+      if (!isAdmin) {
+        if (!user.departmentId) {
+          return res.status(403).json({
+            success: false,
+            message: 'Access denied: No department is assigned to your user profile.'
+          });
+        }
+        if (departmentId && Number(departmentId) !== Number(user.departmentId)) {
+          return res.status(403).json({
+            success: false,
+            message: `Forbidden: You can only create operational tasks for your own department (${user.departmentName}). Other departments are not allowed.`
+          });
+        }
+      }
+
+      const targetDeptId = isAdmin ? Number(departmentId) : Number(user.departmentId);
+
+      if (!title || !targetDeptId || !dueDate) {
         return res.status(400).json({
           success: false,
           message: 'Title, department ID, and due date are required.'
@@ -72,7 +93,7 @@ export const operationsController = {
       `, {
         title: title.trim(),
         description: description || null,
-        deptId: Number(departmentId),
+        deptId: targetDeptId,
         assignedId: assignedToEmployeeId ? Number(assignedToEmployeeId) : null,
         dueDate,
         priority: priority || 'Medium'
